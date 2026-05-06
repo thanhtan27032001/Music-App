@@ -1,18 +1,36 @@
 package com.gaden.musicapp.ui.theme
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.rememberScaffoldState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.gaden.musicapp.Screen
+import com.gaden.musicapp.screensInDrawer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -22,7 +40,30 @@ fun MainView() {
     val scaffoldState = rememberScaffoldState()
     val scope: CoroutineScope = rememberCoroutineScope()
 
+    val navController = rememberNavController()
+    val entry by navController.currentBackStackEntryAsState()
+    val currentRoute = entry?.destination?.route
+
+    val title = remember { mutableStateOf("") }
+
     Scaffold(
+        scaffoldState = scaffoldState,
+        drawerContent = {
+            LazyColumn {
+                items(screensInDrawer) {
+                    DrawerItem(
+                        item = it,
+                        selected = currentRoute == it.dRoute,
+                    ) {
+                        title.value = it.dTitle
+                        navController.navigate(it.dRoute)
+                        scope.launch {
+                            scaffoldState.drawerState.close()
+                        }
+                    }
+                }
+            }
+        },
         topBar = {
             TopAppBar(
                 title = { Text("Home") },
@@ -47,6 +88,36 @@ fun MainView() {
         Text(
             "",
             modifier = Modifier.padding(it)
+        )
+    }
+}
+
+@Composable
+fun DrawerItem(
+    item: Screen.DrawerScreen,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val background = if (selected) Color.Gray else Color.Transparent
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .clickable(
+                enabled = true,
+                onClick = onClick
+            )
+            .background(background),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            painter = painterResource(item.icon),
+            contentDescription = item.title,
+            modifier = Modifier.padding(8.dp)
+        )
+        Text(
+            item.title,
+            style = MaterialTheme.typography.titleMedium
         )
     }
 }
