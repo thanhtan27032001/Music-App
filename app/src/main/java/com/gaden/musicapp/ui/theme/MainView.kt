@@ -159,7 +159,7 @@ fun Navigation(
             AccountView()
         }
         composable(Screen.DrawerScreen.Subscription.route) {
-
+            SubscriptionView()
         }
         composable(Screen.DrawerScreen.AddAccount.route) {
 

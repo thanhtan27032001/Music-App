@@ -33,31 +33,6 @@ fun AccountView() {
             .fillMaxSize()
             .padding(16.dp)
     ) {
-//        Row(
-//            modifier = Modifier
-//                .fillMaxWidth(),
-//            horizontalArrangement = Arrangement.SpaceBetween,
-//        ) {
-//            Row {
-//                Icon(
-//                    modifier = Modifier.padding(end = 8.dp),
-//                    imageVector = Icons.Default.AccountCircle,
-//                    contentDescription = "Account",
-//                )
-//                Column() {
-//                    Text("Thanh Tan")
-//                    Text("@thanhtan273")
-//                }
-//            }
-//            IconButton(
-//                onClick = {}
-//            ) {
-//                Icon(
-//                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-//                    contentDescription = "Next"
-//                )
-//            }
-//        }
         OptionItem(
             icon = {
                 Icon(
@@ -73,22 +48,6 @@ fun AccountView() {
             },
             onClick = {}
         )
-//        Row(
-//            modifier = Modifier
-//                .fillMaxWidth(),
-//            horizontalArrangement = Arrangement.SpaceBetween,
-//        ) {
-//            Row {
-//                Icon(
-//                    painter = painterResource(
-//                        R.drawable.ic_outline_music_note_2_24
-//                    ),
-//                    contentDescription = "My music",
-//                    modifier = Modifier.padding(end = 8.dp)
-//                )
-//                Text("My music")
-//            }
-//        }
         OptionItem(
             icon = {
                 Icon(
