@@ -7,10 +7,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.BottomNavigation
+import androidx.compose.material.BottomNavigationItem
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.rememberScaffoldState
@@ -39,6 +44,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.gaden.musicapp.MainViewModel
 import com.gaden.musicapp.Screen
+import com.gaden.musicapp.screenInBottomBar
 import com.gaden.musicapp.screensInDrawer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -104,6 +110,41 @@ fun MainView() {
                     }
                 }
             )
+        },
+        bottomBar = {
+            if (currentScreen is Screen.DrawerScreen
+                || currentScreen == Screen.BottomScreen.Home) {
+                BottomNavigation(
+                    modifier = Modifier
+                        .wrapContentSize()
+                        .navigationBarsPadding()
+                ) {
+                    screenInBottomBar.forEach { item ->
+                        val isSelected = currentRoute == item.bRoute
+                        val tint = if (isSelected) Color.White else Color.Black
+                        BottomNavigationItem(
+                            selected = isSelected,
+                            onClick = {
+                                title.value = item.bTitle
+                                navController.navigate(item.bRoute)
+                            },
+                            icon = {
+                                Icon(
+                                    painterResource(item.icon),
+                                    contentDescription = item.title,
+                                    tint = tint
+                                )
+                            },
+                            label = {
+                                Text(
+                                    item.title,
+                                    color = tint
+                                )
+                            },
+                        )
+                    }
+                }
+            }
         }
     ) {
         Navigation(
@@ -163,6 +204,15 @@ fun Navigation(
         }
         composable(Screen.DrawerScreen.AddAccount.route) {
 
+        }
+        composable(Screen.BottomScreen.Home.bRoute) {
+            HomeView()
+        }
+        composable(Screen.BottomScreen.Browse.bRoute) {
+            BrowseView()
+        }
+        composable(Screen.BottomScreen.Library.bRoute) {
+            LibraryView()
         }
     }
 }
